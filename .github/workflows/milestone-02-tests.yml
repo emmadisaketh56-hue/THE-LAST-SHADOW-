@@ -1,0 +1,25 @@
+name: Milestone 02 automated tests
+on:
+  push:
+    branches: ["main", "milestone-02/**"]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  gut:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot 4.8
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.8
+          use-dotnet: false
+      - name: Install GUT test framework
+        uses: actions/checkout@v4
+        with:
+          repository: bitwes/Gut
+          ref: v9.3.0
+          path: addons/gut
+      - name: Run GUT tests
+        run: godot --headless --path . -s addons/gut/gut_cmdln.gd -gdir=res://tests/gut -gexit
