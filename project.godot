@@ -1,10 +1,17 @@
-; THE LAST SHADOW — Godot 4 project
+; THE LAST SHADOW — Godot 4.8 project
 config_version=5
 
 [application]
 config/name="THE LAST SHADOW"
 run/main_scene="res://scenes/main.tscn"
-config/features=PackedStringArray("4.3", "GL Compatibility")
+config/features=PackedStringArray("4.8", "GL Compatibility")
+
+[autoload]
+EventBus="*res://scripts/Core/EventBus.gd"
+SettingsManager="*res://scripts/Core/SettingsManager.gd"
+SaveSystem="*res://scripts/Core/SaveSystem.gd"
+QualityProfileManager="*res://scripts/Core/QualityProfileManager.gd"
+GameManager="*res://scripts/Core/GameManager.gd"
 
 [display]
 window/size/viewport_width=1280
@@ -14,7 +21,7 @@ window/size/window_height_override=720
 window/stretch/mode="canvas_items"
 
 [rendering]
-renderer/rendering_method="gl_compatibility"
-renderer/rendering_method.mobile="gl_compatibility"
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"
 textures/default_filters/use_nearest_mipmap_filter=false
 environment/defaults/default_clear_color=Color(0.035, 0.045, 0.07, 1)
