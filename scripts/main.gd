@@ -1,6 +1,7 @@
 extends Node3D
 
 const PLAYER_SCENE: PackedScene = preload("res://scenes/player.tscn")
+const MOBILE_CONTROLS_SCRIPT = preload("res://scripts/mobile_controls.gd")
 
 func _ready() -> void:
 	_setup_input_actions()
@@ -9,6 +10,8 @@ func _ready() -> void:
 	player.position = Vector3(0, 0.1, 0)
 	add_child(player)
 	_create_hud()
+	if OS.has_feature("mobile"):
+		_create_mobile_controls()
 
 func _setup_input_actions() -> void:
 	_add_key_action("move_forward", KEY_W)
@@ -67,3 +70,11 @@ func _create_hud() -> void:
 	label.add_theme_font_size_override("font_size", 18)
 	label.add_theme_color_override("font_color", Color(0.92, 0.95, 1.0))
 	canvas.add_child(label)
+
+func _create_mobile_controls() -> void:
+	var controls := Control.new()
+	controls.name = "MobileControls"
+	controls.set_script(MOBILE_CONTROLS_SCRIPT)
+	controls.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(controls)
+	controls.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
